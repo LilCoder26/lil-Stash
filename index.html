@@ -579,6 +579,7 @@
           <span id="custom-time"></span><br>
           <span id="custom-date"></span>
         </div>
+
         <form id="search-form" role="search">
           <input id="query" type="search" placeholder="Search games" aria-label="Search games" autocomplete="off">
           <button type="submit" aria-label="Open first matching game">⌕</button>
@@ -685,10 +686,7 @@
   </section>
 
   <script>
-    /*
-      Game entries use:
-      [name, game URL, thumbnail URL, category]
-    */
+    // Each game: [name, game URL, thumbnail URL, category]
     const games = [
       ["A Small World Cup", "https://lilcoder26.github.io/a-small-world-cup/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaImDeubEMFJULHhoWzjiC31UkfuqQ3r6o9jQpB6Imhg&s", "sports"],
       ["Basket Random", "https://junifer-sgs.github.io/basket-random/", "https://avatars.githubusercontent.com/u/203541966?v=4", "sports"],
@@ -793,7 +791,7 @@
       try {
         localStorage.setItem(FAVORITES_KEY, JSON.stringify([...favorites]));
       } catch {
-        // Favorites continue working for the current session.
+        // Favorites remain usable for this session.
       }
     }
 
@@ -803,10 +801,10 @@
       });
 
       document.querySelectorAll(".nav-button").forEach(button => {
-        const isCurrent = button.dataset.page === pageId;
-        button.classList.toggle("active", isCurrent);
+        const active = button.dataset.page === pageId;
+        button.classList.toggle("active", active);
 
-        if (isCurrent) button.setAttribute("aria-current", "page");
+        if (active) button.setAttribute("aria-current", "page");
         else button.removeAttribute("aria-current");
       });
 
@@ -846,18 +844,18 @@
       previousFocus = null;
     }
 
-    /*
-      Opens a blank tab from the button click, then loads the chosen game.
-      Popup blockers generally allow this because it runs directly on click.
-    */
+    // Opens about:blank from the user click, then loads the selected game.
     document.getElementById("open-fullscreen").addEventListener("click", () => {
       if (!currentGameUrl) return;
 
       const newTab = window.open("about:blank", "_blank");
 
-      if (newTab) {
-        newTab.location.href = currentGameUrl;
+      if (!newTab) {
+        alert("Your browser blocked the new tab. Allow pop-ups and try again.");
+        return;
       }
+
+      newTab.location.replace(currentGameUrl);
     });
 
     closeGameButton.addEventListener("click", closeGame);
@@ -889,7 +887,7 @@
     function categoryMatches(category, selected, gameName) {
       if (selected === "all") return true;
       if (selected === "favorites") return favorites.has(gameName);
-      return category === selected;
+      return category.toLowerCase() === selected;
     }
 
     for (const [name, url, imageUrl, category] of games) {
@@ -960,10 +958,10 @@
           selectedCategory,
           name
         );
-        const isVisible = matchesSearch && matchesCategory;
+        const visible = matchesSearch && matchesCategory;
 
-        card.hidden = !isVisible;
-        if (isVisible) visibleCount++;
+        card.hidden = !visible;
+        if (visible) visibleCount++;
       }
 
       gameCount.textContent =
@@ -1012,10 +1010,10 @@
         return;
       }
 
-      const matchingCard = [...grid.querySelectorAll(".game-item")]
-        .find(card => card.dataset.gameName === match[0].toLowerCase());
+      const card = [...grid.querySelectorAll(".game-item")]
+        .find(item => item.dataset.gameName === match[0].toLowerCase());
 
-      openGame(match[0], match[1], matchingCard || searchInput);
+      openGame(match[0], match[1], card || searchInput);
     });
 
     filterGames();
