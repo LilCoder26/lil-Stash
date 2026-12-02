@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101018">
   <title>Lil Stash</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -684,30 +685,33 @@
   </section>
 
   <script>
+    /*
+      Game entries use:
+      [name, game URL, thumbnail URL, category]
+    */
     const games = [
+      ["A Small World Cup", "https://lilcoder26.github.io/a-small-world-cup/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaImDeubEMFJULHhoWzjiC31UkfuqQ3r6o9jQpB6Imhg&s", "sports"],
       ["Basket Random", "https://junifer-sgs.github.io/basket-random/", "https://avatars.githubusercontent.com/u/203541966?v=4", "sports"],
-      ["Boxing Random", "https://lilcoder26.github.io/BoxingRandom/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRJ-EhCUohpgApgyXcz2VMuzdoSYOSM3F2Pg&s", "sports"],
-      ["Soccer Random", "https://lilcoder26.github.io/SoccerRandom/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQck_ZIXIauMAhdbAIfG34PYpmcf180j_ze9g&s", "sports"],
-      ["Volley Random", "https://lilcoder26.github.io/VolleyRandom/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_76LiRSENK-dLMitkPFn2ewGs371TeI-iNg&s", "sports"],
-
       ["Basketball Stars 2026", "https://brodyfong8.github.io/Basketball-Stars-2026/", "https://cdn.jsdelivr.net/gh/arcade-v/images/games/basketballstars.png", "sports"],
       ["BitLife", "https://lilcoder26.github.io/bitlife/", "https://cdn.jsdelivr.net/gh/arcade-v/images/games/bitlife.jpg", "simulation"],
-      ["Bloxorz", "https://j3244493-jpg.github.io/Bloxors/", "https://cdn.jsdelivr.net/gh/arcade-v/images/games/bloxorz.png", "puzzle"],
       ["Block Blast", "https://lilcoder26.github.io/Blockblast/", "https://cdn.jsdelivr.net/gh/arcade-v/images/games/blockblast.png", "puzzle"],
+      ["Bloxorz", "https://j3244493-jpg.github.io/Bloxors/", "https://cdn.jsdelivr.net/gh/arcade-v/images/games/bloxorz.png", "puzzle"],
+      ["Boxing Random", "https://lilcoder26.github.io/BoxingRandom/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRJ-EhCUohpgApgyXcz2VMuzdoSYOSM3F2Pg&s", "sports"],
       ["Brawl Stars", "https://brodyfong8.github.io/Brawl-Simulator-3D/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsJvd8ydXr8FzKyCO_JZr4zrxWIc2gYEqAfg&s", "action"],
       ["Candy Crush", "https://brodyfong8.github.io/CandyCrush/", "https://icons.appfigures.com/213666962/100.webp", "puzzle"],
       ["Clash Royale", "https://brodyfong8.github.io/Clash-Royale-Clone-1/", "https://banner2.cleanpng.com/lnd/20241221/hb/8ce29766430c91c12283f4b6e692a3.webp", "action"],
       ["Crossy Road", "https://brodyfong8.github.io/thecrossyroad/", "https://upload.wikimedia.org/wikipedia/en/7/71/Crossy_Road_icon.jpeg", "arcade"],
-      ["Dino game", "https://chrisdothtml.github.io/chrome-dino/", "https://cdn.jsdelivr.net/gh/arcade-v/images/games/dino_game.png", "arcade"],
+      ["Dino Game", "https://chrisdothtml.github.io/chrome-dino/", "https://cdn.jsdelivr.net/gh/arcade-v/images/games/dino_game.png", "arcade"],
       ["Drift Boss", "https://everybodytesting.github.io/DriftBoss/", "https://avatars.githubusercontent.com/u/178060583?v=4", "racing"],
       ["Drift Hunters", "https://cheeset-idk.github.io/Drift-Hunters/", "https://cdn.jsdelivr.net/gh/arcade-v/images/games/drift_hunters.png", "racing"],
-      ["Drive mad", "https://lilcoder26.github.io/Crazy-ELA/", "https://cdn.jsdelivr.net/gh/arcade-v/images/games/drive_mad.png", "racing"],
+      ["Drive Mad", "https://lilcoder26.github.io/Crazy-ELA/", "https://cdn.jsdelivr.net/gh/arcade-v/images/games/drive_mad.png", "racing"],
       ["Dri1V3ng Wild", "https://killedbyapixel.github.io/Drive13K/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6bihPSNrpWUOKuSm34kfECMclHeixHU5L7w&s", "racing"],
       ["DVD Logo Game", "https://aidanspeakss.github.io/dvd-logo-game/", "https://images.seeklogo.com/logo-png/4/1/dvd-logo-png_seeklogo-44518.png", "arcade"],
       ["Eaglercraft", "https://ninjinboys.github.io/eaglecraft/", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/minecraft.svg", "adventure"],
       ["Eggy Car", "https://supreme-s-alt.github.io/Eggy-car/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRD9pU2uryDfUF2zm_Uh9m3kTlYtcilQLrsEw&s", "racing"],
       ["Escape Road 2", "https://escape-road-city-2.github.io/", "https://m.media-amazon.com/images/I/41T0f2lRVaL.jpg", "racing"],
       ["Escape Road 3", "https://giogotaura55-boop.github.io/Escape-Road-map-/", "https://store-images.s-microsoft.com/image/apps.45994.14508553358046994.5f750958-8247-4d67-bad3-91e675b96a47.f5d5e216-d67d-4e7a-9a03-1fd6c2390a11?h=102", "racing"],
+      ["Fireboy and Watergirl", "https://lilcoder26.github.io/Fireboy-and-Watergirl/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcXceE-dNxpuZDMT94EjbiWV_PCwJqpsI5MQ&s", "action"],
       ["Five Nights at Freddy's", "https://lilcoder26.github.io/fafn/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSu8nMnwYbJc_0zuX5U0gIqTeMKGdXIzCiXkg&s", "action"],
       ["FNAF 2", "https://lilcoder26.github.io/FNAF2/", "https://content.instructables.com/FJQ/RZIP/I5QN039Z/FJQRZIPI5QN039Z.jpg", "action"],
       ["FNAF 3", "https://lilcoder26.github.io/FNAF3/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyBzne2EEeZnO59s3BPfsf2sXWsT_3g8AeHw&s", "action"],
@@ -722,19 +726,19 @@
       ["Henry Stickmin: Fleeing the Complex", "https://lilcoder26.github.io/henry-stickman-fleeing-the-complex/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvK_HMjkOF-RntnGw3tTL3fX9uaL62Go29GQ&s", "adventure"],
 
       ["Infinite Craft", "https://brodyfong8.github.io/Infinite-Craft/", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/infinite-craft.svg", "puzzle"],
+      ["Krillion", "https://kamilgm.github.io/Krillion/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_76LiRSENK-dLMitkPFn2ewGs371TeI-iNg&s", "puzzle"],
       ["Level Devil", "https://taha309.github.io/LevelDevil/", "https://cdn.jsdelivr.net/gh/arcade-v/images/games/level_devil.png", "arcade"],
       ["Moto X3M", "https://dopdib999-svg.github.io/moto_x3m/", "https://store-images.s-microsoft.com/image/apps.57149.14203359996116878.bf56f333-b9fa-4904-8519-8c12f0adcb59.d545d123-0487-4567-9f3d-feea87e81cf3?h=102", "racing"],
       ["OvO", "https://lilcoder26.github.io/OVO/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnOByHmdYzXhM6Z691eeNY0JR3p5k_zUZJtg&s", "arcade"],
       ["Pac-Man", "https://masonicgit.github.io/pacman/", "https://cdn.jsdelivr.net/gh/arcade-v/images/games/pacman.png", "arcade"],
       ["Retro Bowl", "https://jamesleed119-lgtm.github.io/retro-bowl/", "https://upload.wikimedia.org/wikipedia/en/b/bf/Retro_Bowl_cover.png", "sports"],
+
+      ["Soccer Random", "https://lilcoder26.github.io/SoccerRandom/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQck_ZIXIauMAhdbAIfG34PYpmcf180j_ze9g&s", "sports"],
       ["Space Waves", "https://brodyfong8.github.io/Spacewaves/", "https://avatars.githubusercontent.com/u/202609678?v=4", "arcade"],
       ["Subway Surfers", "https://martinmmcyt.github.io/subway-surfers-classic/", "https://cdn.jsdelivr.net/gh/arcade-v/images/games/subway_surfer.png", "action"],
       ["Survival Race", "https://gamestreeem.github.io/Survival-race/", "https://cdn.jsdelivr.net/gh/arcade-v/images/games/survival_race.png", "racing"],
-      ["Temu Flappy Bird", "https://pixel-flap.edgeone.dev/", "https://upload.wikimedia.org/wikipedia/en/0/0a/Flappy_Bird_icon.png", "arcade"]
-      ["Krillion", "https://kamilgm.github.io/Krillion/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_76LiRSENK-dLMitkPFn2ewGs371TeI-iNg&s", "Puzzle"],
-      ["Fireboy and Watergirl", "https://lilcoder26.github.io/Fireboy-and-Watergirl/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcXceE-dNxpuZDMT94EjbiWV_PCwJqpsI5MQ&s", "action"],
-      ["A small world cup", "https://lilcoder26.github.io/a-small-world-cup/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaImDeubEMFJULHhoWzjiC31UkfuqQ3r6o9jQpB6Imhg&s", "sports"],
-
+      ["Temu Flappy Bird", "https://pixel-flap.edgeone.dev/", "https://upload.wikimedia.org/wikipedia/en/0/0a/Flappy_Bird_icon.png", "arcade"],
+      ["Volley Random", "https://lilcoder26.github.io/VolleyRandom/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_76LiRSENK-dLMitkPFn2ewGs371TeI-iNg&s", "sports"]
     ];
 
     const grid = document.getElementById("game-grid");
@@ -753,12 +757,14 @@
 
     function updateClock() {
       const now = new Date();
+
       document.getElementById("custom-time").textContent =
         now.toLocaleTimeString([], {
           hour: "numeric",
           minute: "2-digit",
           second: "2-digit"
         });
+
       document.getElementById("custom-date").textContent =
         now.toLocaleDateString([], {
           weekday: "long",
@@ -787,7 +793,7 @@
       try {
         localStorage.setItem(FAVORITES_KEY, JSON.stringify([...favorites]));
       } catch {
-        // Favorites will still work for this page session.
+        // Favorites continue working for the current session.
       }
     }
 
@@ -797,9 +803,10 @@
       });
 
       document.querySelectorAll(".nav-button").forEach(button => {
-        const current = button.dataset.page === pageId;
-        button.classList.toggle("active", current);
-        if (current) button.setAttribute("aria-current", "page");
+        const isCurrent = button.dataset.page === pageId;
+        button.classList.toggle("active", isCurrent);
+
+        if (isCurrent) button.setAttribute("aria-current", "page");
         else button.removeAttribute("aria-current");
       });
 
@@ -840,8 +847,8 @@
     }
 
     /*
-      Opens an about:blank tab directly from the button click, then navigates
-      that tab to the selected game. This helps avoid popup blockers.
+      Opens a blank tab from the button click, then loads the chosen game.
+      Popup blockers generally allow this because it runs directly on click.
     */
     document.getElementById("open-fullscreen").addEventListener("click", () => {
       if (!currentGameUrl) return;
@@ -889,7 +896,7 @@
       const card = document.createElement("article");
       card.className = "game-item";
       card.dataset.gameName = name.toLowerCase();
-      card.dataset.category = category;
+      card.dataset.category = category.toLowerCase();
       card.tabIndex = 0;
       card.setAttribute("role", "button");
       card.setAttribute("aria-label", `Play ${name}`);
@@ -913,16 +920,21 @@
       const image = document.createElement("img");
       image.className = "game-thumbnail";
       image.src = imageUrl;
-      image.alt = "";
+      image.alt = `${name} thumbnail`;
       image.loading = "lazy";
-      image.onerror = () => { image.hidden = true; };
+      image.onerror = () => {
+        image.hidden = true;
+      };
 
       const label = document.createElement("span");
       label.className = "game-name";
       label.textContent = name;
 
       card.append(favoriteButton, image, label);
-      card.addEventListener("click", () => openGame(name, url, card));
+
+      card.addEventListener("click", () => {
+        openGame(name, url, card);
+      });
 
       card.addEventListener("keydown", event => {
         if (event.target !== card) return;
@@ -942,23 +954,32 @@
 
       for (const card of grid.querySelectorAll(".game-item")) {
         const name = card.querySelector(".game-name").textContent;
-        const visible =
-          card.dataset.gameName.includes(search) &&
-          categoryMatches(card.dataset.category, selectedCategory, name);
+        const matchesSearch = card.dataset.gameName.includes(search);
+        const matchesCategory = categoryMatches(
+          card.dataset.category,
+          selectedCategory,
+          name
+        );
+        const isVisible = matchesSearch && matchesCategory;
 
-        card.hidden = !visible;
-        if (visible) visibleCount++;
+        card.hidden = !isVisible;
+        if (isVisible) visibleCount++;
       }
 
       gameCount.textContent =
         `${visibleCount} ${visibleCount === 1 ? "game" : "games"}`;
 
       searchStatus.hidden = visibleCount > 0;
-      searchStatus.textContent = search
-        ? `No games found for “${searchInput.value.trim()}” in this category.`
-        : selectedCategory === "favorites"
-          ? "No favorite games yet. Press ☆ on a game to add it."
-          : "No games in this category yet.";
+
+      if (search) {
+        searchStatus.textContent =
+          `No games found for “${searchInput.value.trim()}” in this category.`;
+      } else if (selectedCategory === "favorites") {
+        searchStatus.textContent =
+          "No favorite games yet. Press ☆ on a game to add it.";
+      } else {
+        searchStatus.textContent = "No games in this category yet.";
+      }
     }
 
     document.querySelectorAll(".filter-button").forEach(button => {
@@ -991,10 +1012,10 @@
         return;
       }
 
-      const card = [...grid.querySelectorAll(".game-item")]
-        .find(item => item.dataset.gameName === match[0].toLowerCase());
+      const matchingCard = [...grid.querySelectorAll(".game-item")]
+        .find(card => card.dataset.gameName === match[0].toLowerCase());
 
-      openGame(match[0], match[1], card || searchInput);
+      openGame(match[0], match[1], matchingCard || searchInput);
     });
 
     filterGames();
