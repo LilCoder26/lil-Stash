@@ -792,7 +792,7 @@
       try {
         localStorage.setItem(FAVORITES_KEY, JSON.stringify([...favorites]));
       } catch {
-        // Favorites remain usable for this session.
+        // Favorites remain usable during this session.
       }
     }
 
@@ -845,33 +845,36 @@
       previousFocus = null;
     }
 
-    // Opens a new tab and leaves it on about:blank.
+    // Open about:blank synchronously from the button click, then load the game.
     document.getElementById("open-fullscreen").addEventListener("click", () => {
+      if (!currentGameUrl) return;
+
       const newTab = window.open("about:blank", "_blank");
 
       if (!newTab) {
-        alert("Your browser blocked the new tab. Allow pop-ups and try again.");
+        alert("Your browser blocked the new tab. Allow pop-ups for this site and try again.");
         return;
       }
 
-      // Keep the tab on about:blank. Store the selected game URL for optional use.
-      try {
-        if (currentGameUrl) {
-          newTab.gameUrl = currentGameUrl;
-        }
-      } catch {
-        // The blank tab still opens even if storing the URL is unavailable.
-      }
+      newTab.location.href = currentGameUrl;
     });
 
     closeGameButton.addEventListener("click", closeGame);
 
     document.getElementById("schoology-button").addEventListener("click", () => {
-      window.open("https://centennial.schoology.com/home", "_blank", "noopener,noreferrer");
+      window.open(
+        "https://centennial.schoology.com/home",
+        "_blank",
+        "noopener,noreferrer"
+      );
     });
 
     document.getElementById("vote-button").addEventListener("click", () => {
-      window.open("https://forms.gle/EX4ca1BmsJTZAuBd8", "_blank", "noopener,noreferrer");
+      window.open(
+        "https://forms.gle/EX4ca1BmsJTZAuBd8",
+        "_blank",
+        "noopener,noreferrer"
+      );
     });
 
     document.addEventListener("keydown", event => {
