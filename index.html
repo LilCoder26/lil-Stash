@@ -845,10 +845,8 @@
       previousFocus = null;
     }
 
-    // Opens about:blank from the user click, then loads the selected game.
+    // Opens a new tab and leaves it on about:blank.
     document.getElementById("open-fullscreen").addEventListener("click", () => {
-      if (!currentGameUrl) return;
-
       const newTab = window.open("about:blank", "_blank");
 
       if (!newTab) {
@@ -856,7 +854,14 @@
         return;
       }
 
-      newTab.location.replace(currentGameUrl);
+      // Keep the tab on about:blank. Store the selected game URL for optional use.
+      try {
+        if (currentGameUrl) {
+          newTab.gameUrl = currentGameUrl;
+        }
+      } catch {
+        // The blank tab still opens even if storing the URL is unavailable.
+      }
     });
 
     closeGameButton.addEventListener("click", closeGame);
